@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Menú – Solicitud de información al IAIP</title>
+<style>
+:root{color-scheme:light;--navy:#12306b;--cyan:#1aa3d9;--ink:#111827;--bg:#e9eef5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,"Segoe UI",Arial,sans-serif}
+.top{background:linear-gradient(90deg,#12306b,#2446b8);color:#fff;text-align:center;padding:16px 10px;letter-spacing:.1em;font-weight:600}
+main{max-width:900px;margin:0 auto;padding:24px 18px 40px}
+h1{font-size:22px;margin:0 0 4px;color:var(--navy)}
+.sub{margin:0 0 20px;color:#33415a}
+.grupo{font-weight:700;color:var(--navy);margin:22px 0 8px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+a.card{display:flex;background:#fff;border:2px solid var(--navy);border-radius:6px;overflow:hidden;color:inherit;text-decoration:none}
+a.card:hover{background:#f1f6fc}
+a.card:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+a.card b.t{flex:0 0 34px;background:var(--cyan);color:#fff;position:relative;min-height:96px}
+a.card b.t span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font-size:13px}
+a.card div{padding:12px 14px}
+a.card strong{display:block;color:var(--navy);font-size:17px}
+a.card small{display:block;color:#33415a;font-size:14px;margin-top:4px}
+a.card em{display:block;color:#0a4aa8;font-size:12px;font-style:normal;margin-top:6px}
+.op{margin-top:24px;display:flex;align-items:center;gap:8px;font-size:14px}
+.op input{width:18px;height:18px}
+</style>
+</head>
+<body>
+<div class="top">SOLICITUD DE INFORMACIÓN · INSTITUTO DE ACCESO A LA INFORMACIÓN PÚBLICA</div>
+<main>
+  <h1>Menú</h1>
+  <p class="sub">Elige qué página quieres abrir.</p>
+
+  <div class="grupo">Formulario completo (3 páginas en el PDF)</div>
+  <div class="grid">
+    <a class="card" href="index.html"><b class="t"><span>En blanco</span></b><div><strong>Formulario en blanco</strong><small>Solicitud oficial del IAIP con todos los campos vacíos.</small><em>index.html</em></div></a>
+    <a class="card" href="index2.html"><b class="t"><span>Con modelos</span></b><div><strong>Formulario con ejemplos</strong><small>Tu nombre y 9 solicitudes modelo (ANDA, ANSP, AAC, AMP, BCR…).</small><em>index2.html</em></div></a>
+  </div>
+
+  <div class="grupo">Solo la Parte II (tabla de 5 preguntas)</div>
+  <div class="grid">
+    <a class="card" href="index3.html"><b class="t"><span>Tabla</span></b><div><strong>Parte II</strong><small>Viene con la AMP y su oficial; escribes consulta y razón.</small><em>index3.html</em></div></a>
+    <a class="card" href="index4.html"><b class="t"><span>Tabla + modelos</span></b><div><strong>Parte II con modelos</strong><small>La misma tabla con las 9 solicitudes ya redactadas.</small><em>index4.html</em></div></a>
+  </div>
+
+  <label class="op"><input type="checkbox" id="nueva"> Abrir en una pestaña nueva</label>
+</main>
+<script>
+(function(){
+  var chk = document.getElementById("nueva");
+  var links = document.querySelectorAll("a.card");
+  chk.addEventListener("change", function(){
+    for(var i=0;i<links.length;i++){
+      if(chk.checked){links[i].target="_blank";links[i].rel="noopener"}
+      else{links[i].removeAttribute("target");links[i].removeAttribute("rel")}
+    }
+  });
+})();
+</script>
+</body>
+</html>
