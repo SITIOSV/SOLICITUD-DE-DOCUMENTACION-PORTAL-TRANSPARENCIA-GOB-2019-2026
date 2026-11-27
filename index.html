@@ -89,7 +89,7 @@ dialog .pie{padding:0 18px 16px}
 <div class="top">SOLICITUD DE INFORMACIÓN · INSTITUTO DE ACCESO A LA INFORMACIÓN PÚBLICA</div>
 <div class="app">
   <section class="panel">
-    <div class="sec"><b id="tab1"><span>1. Solicitante</span></b><div>
+    <div class="sec"><b><span>1. Solicitante</span></b><div>
       <label for="nombre">Nombre completo</label>
       <input id="nombre" placeholder="Escribe tu nombre completo">
       <div class="dos">
@@ -300,8 +300,6 @@ function init(){
   $("pdf").onclick = descargar;
   $("btnInst").onclick = function(){$("dlg").showModal()};
   $("cerrar").onclick = function(){$("dlg").close()};
-  function abrirEj(){window.open("index2.html","_blank")}
-  $("tab1").ondblclick = abrirEj;
   s.selectedIndex = 0; cargar(INST[0].k);
 }
 
