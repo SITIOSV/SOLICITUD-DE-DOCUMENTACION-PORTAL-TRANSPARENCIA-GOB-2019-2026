@@ -105,7 +105,6 @@ dialog .pie{padding:0 18px 16px}
     </div></div>
 
     <div class="sec"><b><span>2. Estadísticos</span></b><div>
-      <button id="btnP2" type="button" class="sec2" style="margin:0 0 10px;padding:8px 10px;font-size:13px">Parte II: solo la tabla (con modelos)</button>
       <div class="dos">
         <div><label for="sexo">Sexo</label><select id="sexo"><option value="">—</option><option>M</option><option>F</option></select></div>
         <div><label for="nac">Nacionalidad</label><select id="nac"><option>Salvadoreña</option><option>Extranjero</option></select></div>
@@ -122,7 +121,7 @@ dialog .pie{padding:0 18px 16px}
       <input id="otro">
     </div></div>
 
-    <div class="sec"><b id="tab3" style="cursor:pointer" title="Abrir Parte II con modelos"><span>3. Notificación</span></b><div>
+    <div class="sec"><b><span>3. Notificación</span></b><div>
       <label for="notif">Medio para recibir notificaciones</label>
       <select id="notif"><option>Correo electrónico</option><option>Fax</option><option>Dirección física</option><option>Presencial</option></select>
       <label for="notifdato">Correo electrónico, dirección física o fax</label>
@@ -324,8 +323,6 @@ function init(){
   $("pdf").onclick = descargar;
   $("btnInst").onclick = function(){$("dlg").showModal()};
   $("cerrar").onclick = function(){$("dlg").close()};
-  $("btnP2").onclick = function(){window.open("index4.html","_blank")};
-  $("tab3").onclick = function(){window.open("index4.html","_blank")};
   s.selectedIndex = 0; cargar(INST[0].k);
 }
 
