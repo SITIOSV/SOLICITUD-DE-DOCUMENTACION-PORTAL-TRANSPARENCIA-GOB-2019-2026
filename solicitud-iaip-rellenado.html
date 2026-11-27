@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Solicitud IAIP – Rellenado con ejemplos</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{color-scheme:light;--navy:#12306b;--cyan:#1aa3d9;--tit:#2a5b8c;--ink:#111827;--line:#5d6b80;--bg:#e9eef5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"Segoe UI",Arial,sans-serif}
+.top{background:linear-gradient(90deg,#12306b,#2446b8);color:#fff;text-align:center;padding:14px 10px;letter-spacing:.1em;font-weight:600}
+.app{display:grid;grid-template-columns:minmax(320px,440px) 1fr;gap:20px;max-width:1300px;margin:0 auto;padding:20px}
+@media(max-width:900px){.app{grid-template-columns:1fr}}
+.panel{background:#fff;border:2px solid var(--navy);border-radius:6px;overflow:hidden;align-self:start}
+.sec{display:flex;border-bottom:2px solid var(--navy)}
+.sec>b{flex:0 0 34px;background:var(--cyan);color:#fff;position:relative;min-height:60px}
+.sec>b span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font-size:12px}
+.sec>div{flex:1;padding:12px;min-width:0}
+label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px;color:var(--navy)}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;font:inherit;color:#111;background:#fff;border:1.5px solid var(--line);border-radius:4px;padding:8px}
+select option{color:#111;background:#fff}
+input::placeholder,textarea::placeholder{color:#6b7686}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--cyan);outline-offset:1px}
+textarea{resize:vertical}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#nombre{font-size:17px;font-weight:700}
+button{font:inherit;font-weight:700;border:0;border-radius:5px;padding:12px 14px;cursor:pointer;background:var(--navy);color:#fff;width:100%;margin-top:10px}
+button:hover{background:#0b2150}
+button.sec2{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+button.sec2:hover{background:#e3ebf7}
+.acc{padding:12px;background:#f4f7fb}
+.msg{font-size:13px;color:#33415a;margin-top:8px;min-height:18px}
+.vista{overflow-x:auto;padding-bottom:20px}
+dialog{max-width:560px;width:calc(100% - 28px);border:3px solid var(--navy);border-radius:8px;padding:0;color:#111;background:#fff}
+dialog::backdrop{background:rgba(10,20,40,.6)}
+dialog h2{margin:0;background:var(--navy);color:#fff;font-size:16px;padding:12px 16px}
+dialog .cu{padding:14px 18px 6px}
+dialog ol{margin:0 0 10px;padding-left:20px}
+dialog li{margin:7px 0}
+dialog a{color:#0a4aa8;font-weight:600}
+dialog kbd{background:#e8edf4;border:1px solid #98a4b5;border-radius:3px;padding:0 5px;font-size:13px}
+dialog .pie{padding:0 18px 16px}
+
+/* Hoja del PDF (copia del formulario oficial), siempre clara */
+#hoja{width:194mm;margin:0 auto;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:10pt;line-height:1.3;text-rendering:geometricPrecision}
+.pag{background:#fff;padding:6mm 5mm;margin-bottom:8mm;box-shadow:0 2px 12px rgba(0,0,0,.25);overflow:hidden}
+.cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:3mm}
+.logo{display:flex;align-items:center;gap:3mm;font-size:10pt;font-weight:bold;color:#12306b;line-height:1.15}
+.ref{display:flex;align-items:center;gap:3mm;font-size:8.5pt}
+.ref i{display:block;width:55mm;height:11mm;border:1px solid #000}
+.tit{text-align:center;font-size:11pt;color:#2a5b8c;margin:1mm 0 3mm}
+.hs{display:flex;margin-bottom:3mm}
+.hs>b{flex:0 0 9mm;background:#1aa3d9;color:#fff;position:relative;font-weight:normal;overflow:hidden;min-height:46mm}
+.hs>b span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font-size:9pt;text-align:center;line-height:1.2}
+.hs>div{flex:1;border:1px solid #000;margin-left:2.5mm;padding:3mm 4mm;min-width:0}
+.r{display:flex;gap:5mm;align-items:flex-end;margin-bottom:2.5mm}
+.f{display:flex;align-items:flex-end;gap:2mm;flex:1;min-width:0}
+.f.c{flex-direction:column;align-items:stretch;gap:1mm}
+.f.w2{flex:2}
+.f.c .l{white-space:normal;font-size:8.5pt;line-height:1.2}
+.v{flex:1;border:1px solid #000;min-height:7mm;padding:.8mm 1.5mm;font-size:10pt;word-break:break-word}
+.v.nom{font-size:13pt;font-weight:bold;min-height:9mm;line-height:1.15;padding-top:1mm}
+.l{white-space:nowrap}
+.cbs{display:flex;flex-wrap:wrap;align-items:center;gap:1.5mm 5mm}
+.cb{display:inline-block;width:5mm;height:5mm;border:1px solid #000;vertical-align:middle;margin-left:1.5mm;text-align:center;font-size:9pt;line-height:4.2mm;font-weight:bold}
+.nota{font-size:8pt;color:#444}
+.txt{white-space:pre-wrap;word-break:break-word;font-size:10pt}
+.box{border:1px solid #000;padding:2.5mm 3mm}
+.caja-inf{display:flex;gap:4mm;margin-top:2mm}
+.caja-inf>div{border:1px solid #000;padding:3mm;font-size:9.5pt}
+.rec{font-size:8pt;margin-top:3mm}
+.rec p{margin:1mm 0}
+.t5{width:100%;border-collapse:collapse}
+.t5 td,.t5 th{border:1px solid #000;padding:1.5mm 2.5mm;vertical-align:top;font-weight:normal}
+.pii{width:100%;border-collapse:collapse;margin-top:3mm}
+.pii td{border:1px solid #000;padding:2.5mm 3mm;vertical-align:top}
+.pii td.n{width:9mm;text-align:center}
+.pii td.q{width:58mm;font-weight:bold;font-size:10pt}
+.pii tr{page-break-inside:avoid}
+.ev{margin-top:5mm;page-break-inside:avoid}
+.ev img{max-width:100%;max-height:120mm;border:1px solid #000;display:block;margin-top:2mm}
+</style>
+</head>
+<body>
+<div class="top">SOLICITUD DE INFORMACIÓN · INSTITUTO DE ACCESO A LA INFORMACIÓN PÚBLICA</div>
+<div class="app">
+  <section class="panel">
+    <div class="sec"><b><span>1. Solicitante</span></b><div>
+      <label for="nombre">Nombre completo</label>
+      <input id="nombre" value="Emerson Giancarlo Castro Pleitez" placeholder="Escribe tu nombre completo">
+      <div class="dos">
+        <div><label for="persona">Persona</label><select id="persona"><option>Natural</option><option>Jurídica</option></select></div>
+        <div><label for="tipodoc">Tipo de documento</label><input id="tipodoc" value="DUI"></div>
+      </div>
+      <label for="numdoc">N.º de documento</label>
+      <input id="numdoc" placeholder="00000000-0">
+      <div class="dos">
+        <div><label for="repres">Nombre de su representado</label><input id="repres"></div>
+        <div><label for="calidad">Calidad con la que actúa</label><input id="calidad"></div>
+      </div>
+    </div></div>
+
+    <div class="sec"><b><span>2. Estadísticos</span></b><div>
+      <div class="dos">
+        <div><label for="sexo">Sexo</label><select id="sexo"><option value="">—</option><option>M</option><option>F</option></select></div>
+        <div><label for="nac">Nacionalidad</label><select id="nac"><option>Salvadoreña</option><option>Extranjero</option></select></div>
+        <div><label for="edad">Edad</label><input id="edad" inputmode="numeric"></div>
+        <div><label for="prof">Profesión u oficio</label><input id="prof" value="Estudiante universitario"></div>
+        <div><label for="depto">Departamento</label><input id="depto"></div>
+        <div><label for="mun">Municipio</label><input id="mun"></div>
+      </div>
+      <label for="nivel">Nivel educativo</label>
+      <select id="nivel"><option value="">—</option><option>Sin escolaridad</option><option>Educación básica</option><option>Bachillerato</option><option>Técnico</option><option>Licenciatura</option><option>Maestría</option><option>Doctorado</option></select>
+      <label for="enter">¿Cómo se enteró de la Ley de Acceso a la Información Pública?</label>
+      <select id="enter"><option value="">—</option><option>Prensa</option><option>Radio</option><option>Televisión</option><option>Internet</option><option>Otro</option></select>
+      <label for="otro">Si eligió "Otro", especifique</label>
+      <input id="otro">
+    </div></div>
+
+    <div class="sec"><b><span>3. Notificación</span></b><div>
+      <label for="notif">Medio para recibir notificaciones</label>
+      <select id="notif"><option>Correo electrónico</option><option>Fax</option><option>Dirección física</option><option>Presencial</option></select>
+      <label for="notifdato">Correo electrónico, dirección física o fax</label>
+      <textarea id="notifdato" rows="2"></textarea>
+      <label for="contacto">Números de contacto</label>
+      <input id="contacto">
+    </div></div>
+
+    <div class="sec"><b><span>4. Información</span></b><div>
+      <label for="inst">Elegir solicitud modelo</label>
+      <select id="inst"></select>
+      <label for="institucion">Parte II – 1. Institución que eligió</label>
+      <input id="institucion">
+      <label for="oficial">Parte II – 2. Persona encargada de brindarle información</label>
+      <input id="oficial">
+      <label for="correo">Parte II – 3. Correo de la persona encargada</label>
+      <input id="correo" type="email">
+      <label for="consulta">Parte II – 4. Información que solicita (consulta)</label>
+      <textarea id="consulta" rows="12"></textarea>
+      <label for="razon">Parte II – 5. Razón por la cual hizo la consulta</label>
+      <textarea id="razon" rows="6"></textarea>
+    </div></div>
+
+    <div class="sec"><b><span>5. Entrega</span></b><div>
+      <label for="forma">Medio en el que desea recibir la información</label>
+      <select id="forma"><option>USB</option><option>CD</option><option>DVD</option><option selected>Correo Electrónico</option><option>Copia simple</option><option>Copia certificada</option><option>Consulta directa</option></select>
+      <label for="lugar">Lugar de presentación</label>
+      <input id="lugar" placeholder="Ej.: San Miguel">
+      <label for="evid">Captura del portal del IAIP (evidencia)</label>
+      <input id="evid" type="file" accept="image/*">
+    </div></div>
+
+    <div class="acc">
+      <button id="btnInst" type="button" class="sec2">Instrucciones para entrar al portal y hacer la captura</button>
+      <button id="pdf" type="button">Descargar PDF</button>
+      <button id="reset" type="button" class="sec2">Restaurar borrador</button>
+      <div class="msg" id="msg" role="status"></div>
+    </div>
+  </section>
+
+  <section class="vista"><div id="hoja"></div></section>
+</div>
+
+<dialog id="dlg">
+  <h2>Cómo entrar al portal y hacer la captura</h2>
+  <div class="cu">
+    <ol>
+      <li>Abre en una pestaña nueva la página del IAIP en el portal de transparencia:
+        <a href="https://www.transparencia.gob.sv/institutions/iaip" target="_blank" rel="noopener">transparencia.gob.sv/institutions/iaip</a>
+        o directamente sus
+        <a href="https://www.transparencia.gob.sv/institutions/iaip/services" target="_blank" rel="noopener">servicios</a>.</li>
+      <li>Busca el <b>Sistema de gestión de solicitudes</b> o el <b>directorio de instituciones</b>, donde aparece el oficial de información y su correo.</li>
+      <li>Localiza la institución que elegiste y deja visible en pantalla su nombre, el oficial y el correo.</li>
+      <li>Haz la captura de pantalla, procurando que se vea la barra de direcciones y la hora del equipo:
+        <ul>
+          <li><b>Windows:</b> <kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>, selecciona el área y guárdala.</li>
+          <li><b>Mac:</b> <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>4</kbd>.</li>
+          <li><b>Celular:</b> botón de encendido + bajar volumen.</li>
+        </ul></li>
+      <li>Vuelve aquí, pulsa <b>Elegir archivo</b> en la sección 5 y sube la imagen. Aparecerá en la última hoja del PDF.</li>
+    </ol>
+    <p style="font-size:13px;color:#33415a">Si el sitio cambió de menú, busca "IAIP El Salvador" en tu navegador.</p>
+  </div>
+  <div class="pie"><button id="cerrar" type="button">Entendido</button></div>
+</dialog>
+
+<script>
+function Q(dest,per,items){return "Estimados representantes de "+dest+": reciban un cordial saludo.\n\nEn ejercicio del derecho de acceso a la información pública, solicito atentamente se me proporcione la siguiente información correspondiente al "+per+":\n\n"+items.map(function(x,i){return (i+1)+". "+x}).join("\n")+"\n\nAgradeceré que la información se me entregue en formato electrónico. En caso de que alguna parte no pueda ser proporcionada, agradeceré se explique el fundamento jurídico correspondiente."}
+function R(t){return "Realicé esta consulta para conocer "+t+", y para ejercer mi derecho de acceso a la información pública como ciudadano. Además, la consulta forma parte de una actividad académica de la carrera de Ingeniería en Sistemas y Redes, para practicar cómo se redacta una solicitud precisa ante el IAIP."}
+var INST = [
+ {k:"anda",label:"ANDA – pozos de agua (2023)",n:"Administración Nacional de Acueductos y Alcantarillados (ANDA)",o:"Manuel Alexander Guevara Hernández (Oficial de Información)",c:"transparencia@anda.gob.sv",
+  q:Q("la Administración Nacional de Acueductos y Alcantarillados (ANDA)","período comprendido entre el 1 de enero y el 31 de diciembre de 2023",["Cantidad de pozos nuevos perforados por ANDA en el departamento de San Miguel.","Monto total invertido en la perforación de dichos pozos.","Nombre de la empresa o empresas contratistas a las que se adjudicó la perforación.","Fuente de financiamiento utilizada (fondos del Gobierno de El Salvador, préstamo o donación)."]),
+  r:R("cómo se utilizan los recursos públicos destinados a garantizar el acceso al agua potable en el departamento de San Miguel")},
+ {k:"ansp",label:"ANSP – cadetes y presupuesto (2022)",n:"Academia Nacional de Seguridad Pública (ANSP)",o:"Sandra Rebeca López Reyes",c:"oir.ansp@gmail.com",
+  q:Q("la Academia Nacional de Seguridad Pública (ANSP)","período comprendido entre el 1 de enero y el 31 de diciembre de 2022",["Cantidad de cadetes graduados de la ANSP, desglosada por sexo.","Monto total del presupuesto ejecutado por la ANSP.","Cantidad de docentes contratados y salario mensual asignado a cada plaza."]),
+  r:R("cómo se invierte el presupuesto destinado a la formación de los futuros agentes de seguridad pública")},
+ {k:"aac",label:"AAC – licencias de piloto (2023)",n:"Autoridad de Aviación Civil de El Salvador (AAC)",o:"Licda. Patricia Rivera",c:"privera@aac.gob.sv",
+  q:Q("la Autoridad de Aviación Civil de El Salvador (AAC)","período comprendido entre el 1 de enero y el 31 de diciembre de 2023",["Cantidad de licencias de piloto emitidas, desglosada por tipo de licencia.","Monto total recaudado por la emisión de dichas licencias.","Cantidad de inspecciones de seguridad realizadas a aeronaves."]),
+  r:R("cuántas licencias aeronáuticas se otorgan en el país y cuánto se recauda por ellas")},
+ {k:"amp",label:"AMP – embarcaciones y tasas (2023)",n:"Autoridad Marítima Portuaria (AMP)",o:"José Nohé Reyes Granados",c:"jreyes@amp.gob.sv",
+  q:Q("la Autoridad Marítima Portuaria (AMP)","período comprendido entre el 1 de enero y el 31 de diciembre de 2023",["Cantidad de embarcaciones matriculadas en el registro de la AMP.","Monto total recaudado por la AMP por matrículas, inspecciones y servicios portuarios.","Cantidad de inspecciones de seguridad realizadas a embarcaciones."]),
+  r:R("cómo se controla y se financia la actividad marítima en el país")},
+ {k:"bcr",label:"BCR – remesas y reservas (2023)",n:"Banco Central de Reserva de El Salvador (BCR)",o:"Flor Idania Romero de Fernández",c:"oficial.informacion@bcr.gob.sv",
+  q:Q("el Banco Central de Reserva de El Salvador (BCR)","período comprendido entre el 1 de enero y el 31 de diciembre de 2023",["Monto total de las remesas familiares recibidas en El Salvador, desglosado por mes.","Monto de las reservas internacionales al 31 de diciembre de 2023."]),
+  r:R("cuánto aportan las remesas a la economía del país y cómo evolucionaron las reservas durante el año")},
+ {k:"minsal",label:"MINSAL – mascarillas COVID (2021-2022) · falta oficial y correo",n:"Ministerio de Salud (MINSAL)",o:"",c:"",
+  q:Q("el Ministerio de Salud","período 2021-2022 (pandemia de COVID-19)",["Cantidad de mascarillas entregadas al Hospital Nacional de San Miguel.","Costo unitario de cada mascarilla.","Nombre de la empresa proveedora."]),
+  r:R("cuánto costaron los insumos de protección entregados a un hospital nacional durante la pandemia")},
+ {k:"mined",label:"MINED – computadoras Lempita (2016) · falta oficial y correo",n:"Ministerio de Educación (MINED)",o:"",c:"",
+  q:Q("el Ministerio de Educación (MINED)","año 2016",["Cantidad de computadoras Lempita entregadas en el departamento de Usulután.","Monto total del proyecto de entrega de computadoras en ese año."]),
+  r:R("cuántos equipos tecnológicos recibieron los centros escolares de Usulután y a qué costo")},
+ {k:"mjsp",label:"Justicia – juzgado de familia San Miguel (2020) · falta oficial y correo",n:"Ministerio de Justicia y Seguridad Pública",o:"",c:"",
+  q:Q("el Ministerio de Justicia y Seguridad Pública","año 2020",["Cantidad de empleados contratados en el Juzgado de Familia de la ciudad de San Miguel.","Salario mensual asignado a cada plaza contratada."]),
+  r:R("cuántas personas se contrataron en un juzgado de familia y con qué salario")},
+ {k:"gob",label:"Gobierno – construcción del CECOT · falta oficial y correo",n:"Gobierno de la República de El Salvador",o:"",c:"",
+  q:Q("el Gobierno de la República de El Salvador","período 2022-2024",["Monto total de la construcción del Centro de Confinamiento del Terrorismo (CECOT).","Fuentes de financiamiento utilizadas para la obra."]),
+  r:R("cuánto costó una obra pública de gran tamaño y de dónde provinieron los fondos")}
+];
+
+var $ = function(id){return document.getElementById(id)};
+var imgData = "";
+var IDS = ["nombre","persona","tipodoc","numdoc","repres","calidad","sexo","nac","edad","prof","depto","mun","nivel","enter","otro","notif","notifdato","contacto","institucion","oficial","correo","consulta","razon","forma","lugar"];
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function cb(on){return "<span class='cb'>"+(on?"X":"")+"</span>"}
+function it(txt,on){return "<span>"+txt+cb(on)+"</span>"}
+function fv(l,val,extra){return "<div class='f "+(extra||"")+"'><span class='l'>"+l+"</span><div class='v'>"+esc(val)+"</div></div>"}
+function fc(l,val){return "<div class='f c'><span class='l'>"+l+"</span><div class='v'>"+esc(val)+"</div></div>"}
+function sec(lab,cont,css){return "<div class='hs'><b><span>"+lab+"</span></b><div"+(css?" style='"+css+"'":"")+">"+cont+"</div></div>"}
+function hoy(){return new Date().toLocaleDateString("es-SV",{day:"numeric",month:"long",year:"numeric"})}
+
+function plantillaConsulta(nombre){
+  return "Estimados representantes de " + nombre + ": reciban un cordial saludo.\n\nEn ejercicio del derecho de acceso a la información pública, solicito atentamente se me proporcione la siguiente información correspondiente al período comprendido entre el 1 de enero y el 31 de diciembre de 2023:\n\n1. [Objeto: cantidad, monto, nombre de la empresa, etc.]\n2. [Dependencia o unidad específica]\n3. [Dato numérico adicional]\n\nAgradeceré que la información se me entregue en formato electrónico. En caso de que alguna parte no pueda ser proporcionada, agradeceré se explique el fundamento jurídico correspondiente.";
+}
+
+function cabecera(){
+  return "<div class='cab'><div class='logo'><svg width='46' height='46' viewBox='0 0 44 44'><polygon points='22,2 40,12 40,32 22,42 4,32 4,12' fill='#12306b'/><polygon points='22,2 40,12 22,22 4,12' fill='#1aa3d9'/><text x='22' y='36' font-size='10' fill='#fff' text-anchor='middle' font-weight='bold'>IAIP</text></svg><div>Instituto de Acceso<br>a la Información<br>Pública</div></div><div class='ref'><span>Referencia<br>Espacio reservado para UAIP</span><i></i></div></div>";
+}
+
+function render(){
+  var v = function(id){return $(id).value};
+  var N = v("notif"), NV = ["Sin escolaridad","Educación básica","Bachillerato","Técnico","Licenciatura","Maestría","Doctorado"], E = v("enter"), F = v("forma");
+
+  /* ---------- Página 1 ---------- */
+  var h = "<div class='pag'>" + cabecera() + "<div class='tit'>SOLICITUD DE INFORMACIÓN</div>";
+  h += sec("1. Datos del Solicitante",
+    "<div class='r'>"+fv("Nombre completo",v("nombre"),"w2").replace("class='v'","class='v nom'")+"<div class='f' style='flex:0 0 auto'><span class='l'>Persona</span>"+it("Jurídica",v("persona")==="Jurídica")+it("Natural",v("persona")==="Natural")+"</div></div>" +
+    "<div class='r'>"+fv("Tipo de documento",v("tipodoc"))+fv("N.º de documento",v("numdoc"))+"</div>" +
+    "<div class='r'>"+fc("Nombre de su representado:",v("repres"))+fc("Calidad con la que actúa (si actúa por representante, adjunte los documentos que lo comprueben)",v("calidad"))+"</div>");
+  h += sec("2. Datos estadísticos*",
+    "<div class='r'><div class='cbs'><span class='l'>Sexo</span>"+it("M",v("sexo")==="M")+it("F",v("sexo")==="F")+"</div><div class='cbs' style='margin-left:auto'><span class='l'>Nacionalidad</span>"+it("Salvadoreña",v("nac")==="Salvadoreña")+it("Extranjero",v("nac")==="Extranjero")+"</div></div>" +
+    "<div class='r'>"+fv("Edad",v("edad"))+fv("Profesión u oficio",v("prof"))+"</div>" +
+    "<div class='r'>"+fv("Departamento",v("depto"))+fv("Municipio",v("mun"))+"</div>" +
+    "<div class='r' style='margin-top:5mm'><div class='cbs'><span class='l'>Nivel Educativo</span>"+NV.map(function(x){return it(x,v("nivel")===x)}).join("")+"</div></div>" +
+    "<div class='r' style='margin-top:5mm;margin-bottom:1mm'><span>¿Cómo se enteró de la existencia de la Ley de Acceso a la Información Pública?</span></div>" +
+    "<div class='r'><div class='cbs'>"+["Prensa","Radio","Televisión","Internet"].map(function(x){return it(x,E===x)}).join("")+"</div><div class='f'><span class='l'>Otro"+cb(E==="Otro")+"</span><div class='v'>"+esc(v("otro"))+"</div></div></div>" +
+    "<div class='nota'>*Nota: esta información es de carácter opcional. Nuestra institución únicamente los utilizará para datos estadísticos de forma general.</div>");
+  h += sec("3. Medio de notificación",
+    "<div style='display:flex;gap:6mm'><div style='flex:0 0 52mm'><div style='margin-bottom:2mm'>Medio para recibir notificaciones:</div>" +
+    ["Correo electrónico","Fax","Dirección física","Presencial"].map(function(x){return "<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:3mm;padding-right:6mm'><span>"+x+"</span>"+cb(N===x)+"</div>"}).join("") +
+    "</div><div style='flex:1'><div style='margin-bottom:2mm'>Dirección de correo electrónico, dirección física o fax:</div><div class='v' style='min-height:24mm;flex:none'>"+esc(v("notifdato"))+"</div><div class='f' style='margin-top:3mm'><span class='l'>Números de contacto:</span><div class='v'>"+esc(v("contacto"))+"</div></div></div></div>");
+  h += "</div>";
+
+  /* ---------- Página 2 ---------- */
+  h += "<div class='pag'><div class='box' style='text-align:center;margin-bottom:3mm'>Detalle la información que solicita, de ser posible agregue o anexe elementos que puedan ser de utilidad para ubicar la información:</div>";
+  h += sec("4. Información que solicita",
+    "<div class='nota' style='color:#000;font-size:8.5pt;margin-bottom:2mm'>Dirigida a: <b>"+esc(v("institucion"))+"</b> · Oficial de Información: "+esc(v("oficial"))+" · "+esc(v("correo"))+"</div><div class='txt'>"+esc(v("consulta"))+"</div>","min-height:60mm");
+  h += sec("5. Medio en el que la desea recibir la<br>información",
+    "<div style='display:flex;gap:3mm'>" +
+    "<table class='t5' style='flex:1'><tr><th>Electrónico</th><th>Impreso</th></tr><tr><td>" +
+    ["USB","CD*","DVD*","Correo Electrónico"].map(function(x){return "<div style='display:flex;justify-content:space-between;margin-bottom:2mm'><span>"+x+"</span>"+cb(F===x.replace("*",""))+"</div>"}).join("") +
+    "</td><td>" +
+    ["Copia simple*","Copia certificada*","Consulta directa"].map(function(x){return "<div style='display:flex;justify-content:space-between;margin-bottom:2mm'><span>"+x+"</span>"+cb(F===x.replace("*",""))+"</div>"}).join("") +
+    "</td></tr></table>" +
+    "<div style='flex:1'><div class='box' style='font-size:8pt'><b>IMPORTANTE</b>: puede presentar esta solicitud impresa en la Unidad de Acceso a la Información Pública de esta institución o puede enviarla por correo electrónico siempre que conste su firma o huella. En todo caso debe presentar copia de su documento de identidad o adjuntar copia del mismo.</div><div class='box' style='margin-top:2mm;text-align:center;font-size:9pt'>Lugar y fecha de presentación<div style='font-size:10pt;margin-top:1.5mm;min-height:6mm'>"+esc(v("lugar")?v("lugar")+", ":"")+hoy()+"</div></div></div></div>" +
+    "<div style='display:flex;justify-content:space-between;align-items:flex-end;margin-top:3mm;gap:10mm'><div class='nota' style='color:#000'>Nota: *Sin perjuicio de la gratuidad en la entrega de la información, las copias simples, certificadas y medios digitales como el CD o DVD, tendrán un costo que deberá ser asumido por el usuario; siempre y cuando los montos estén previamente aprobados por el ente obligado.</div><div style='flex:0 0 55mm;border-top:1px solid #000;text-align:center;padding-top:1.5mm;font-size:9.5pt;margin-top:12mm'>Firma o huella</div></div>");
+  h += "<div class='caja-inf'><div style='flex:1;text-align:center'>Gabriela Alejandra Mendoza<br><b>Oficial de Información</b><div style='text-align:left;margin-top:2mm'><b>Dirección:</b><br>Colonia San Benito, pasaje 1, edificio 109, Boulevard del Hipódromo, San Salvador<div style='margin-top:2mm'>Correo electrónico: <b style='color:#2a5b8c'>uaip@iaip.gob.sv</b><br>Teléfono: 2205-3800</div></div></div>" +
+    "<div style='flex:1;text-align:center'><div class='box' style='height:9mm'></div>Fecha de recepción<div style='display:flex;justify-content:space-between;gap:8mm;margin-top:11mm'><div style='flex:1;border-top:1px solid #000;padding-top:1mm'>Firma</div><div style='flex:1;border-top:1px solid #000;padding-top:1mm'>Sello</div></div></div></div>";
+  h += "<div class='rec'><p style='text-align:center'><b>Recuerde</b></p><p>Puede acudir al Instituto de Acceso a la Información Pública en los siguientes casos:</p>" +
+    "<p>1) Una vez vencido el plazo de entrega de información, si no recibe respuesta, tiene 15 días hábiles para iniciar el procedimiento por falta de respuesta. Artículo 75 Ley de Acceso a la Información Pública.</p>" +
+    "<p>2) Si está en desacuerdo con la respuesta obtenida tiene 15 días hábiles para interponer un recurso de apelación. Artículo 135 Ley de Procedimientos Administrativos.</p>" +
+    "<p>3) También puede interponer denuncias por infracciones de la LAIP, dentro de 90 días contados desde la fecha de su cometimiento. Artículo 79 Ley de Acceso a la Información Pública.</p>" +
+    "<p>Para mayor información sobre dichos procedimientos puede consultar: https://www.transparencia.gob.sv/institutions/iaip/services</p></div></div>";
+
+  /* ---------- Página 3: Parte II + evidencia ---------- */
+  h += "<div class='pag'><div style='font-size:12pt;font-weight:bold'>Parte II: consulta al Instituto de Acceso a la Información Pública</div>" +
+    "<div style='margin-top:1mm'>Estudiante: <b style='font-size:11pt'>"+esc(v("nombre"))+"</b></div>" +
+    "<table class='pii'><tr><td class='n'><b>n</b></td><td class='q'>Pregunta</td><td><b>Respuesta</b></td></tr>" +
+    fila(1,"Institución que eligió",v("institucion")) + fila(2,"Nombre de la persona encargada de brindarle información",v("oficial")) +
+    fila(3,"Correo de la persona encargada de brindarle la información que usted solicita",v("correo")) +
+    fila(4,"Escriba la consulta",v("consulta")) + fila(5,"Explique la razón por la cual hizo la consulta",v("razon")) + "</table>";
+  h += "</div>";
+  if(imgData) h += "<div class='pag'><div class='ev'><b>Evidencia de ingreso al portal del IAIP:</b><img src='"+imgData+"' alt='Evidencia del portal'></div></div>";
+  $("hoja").innerHTML = h;
+}
+function fila(n,q,a){return "<tr><td class='n'>"+n+"</td><td class='q'>"+esc(q)+"</td><td style='white-space:pre-wrap;word-break:break-word'>"+esc(a)+"</td></tr>"}
+
+function cargar(k){
+  var d = INST.filter(function(x){return x.k===k})[0];
+  if(!d) return;
+  $("institucion").value = d.n; $("oficial").value = d.o; $("correo").value = d.c;
+  if(d.q !== undefined){ $("consulta").value = d.q; $("razon").value = d.r; }
+  render();
+}
+
+function init(){
+  var s = $("inst");
+  INST.forEach(function(d){var o=document.createElement("option");o.value=d.k;o.textContent=d.label;s.appendChild(o)});
+  s.onchange = function(){cargar(s.value)};
+  IDS.forEach(function(id){$(id).addEventListener("input",render);$(id).addEventListener("change",render)});
+  $("evid").onchange = function(e){
+    var f = e.target.files[0];
+    if(!f){imgData="";render();return}
+    var r = new FileReader();
+    r.onload = function(){imgData=r.result;render()};
+    r.readAsDataURL(f);
+  };
+  $("reset").onclick = function(){s.selectedIndex=0;cargar(INST[0].k);if(INST[0].q===undefined){["consulta","razon"].forEach(function(id){$(id).value=""});render()}$("msg").textContent="Campos de institución y consulta restaurados."};
+  $("pdf").onclick = descargar;
+  $("btnInst").onclick = function(){$("dlg").showModal()};
+  $("cerrar").onclick = function(){$("dlg").close()};
+  s.selectedIndex = 0; cargar(INST[0].k);
+}
+
+async function descargar(){
+  var msg = $("msg");
+  if(!window.html2canvas || !window.jspdf){msg.textContent="No cargaron las librerías de PDF. Revisa tu conexión a internet.";return}
+  var faltan = ["nombre","institucion","oficial","correo","consulta","razon"].filter(function(id){return !$(id).value.trim()});
+  if(faltan.length){msg.textContent="Faltan campos por completar (nombre, institución, oficial, correo, consulta o razón).";return}
+  msg.textContent = "Generando PDF…";
+  var nom = $("nombre").value.trim().replace(/[^\w\-áéíóúñÁÉÍÓÚÑ ]/g,"").replace(/\s+/g,"_");
+  try{
+    var pdf = new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"portrait"});
+    var pags = document.querySelectorAll("#hoja .pag");
+    for(var i=0;i<pags.length;i++){
+      var c = await html2canvas(pags[i],{scale:2.5,backgroundColor:"#ffffff",useCORS:true,logging:false});
+      var w = 194, h = c.height*w/c.width;
+      if(h > 281){w = w*281/h; h = 281}
+      if(i>0) pdf.addPage();
+      pdf.addImage(c.toDataURL("image/jpeg",0.95),"JPEG",(210-w)/2,8,w,h);
+    }
+    pdf.save("Solicitud_IAIP_"+nom+".pdf");
+    msg.textContent = "PDF descargado.";
+  }catch(e){msg.textContent="No se pudo generar el PDF."}
+}
+init();
+</script>
+</body>
+</html>
