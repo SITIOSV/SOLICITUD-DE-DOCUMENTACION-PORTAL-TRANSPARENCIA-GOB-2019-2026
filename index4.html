@@ -59,7 +59,6 @@ button.sec2:hover{background:#e3ebf7}
     <input id="evid" type="file" accept="image/*">
     <button id="pdf" type="button">Descargar PDF</button>
     <button id="reset" type="button" class="sec2">Restaurar</button>
-    <button id="volver" type="button" class="sec2">Volver al formulario con ejemplos</button>
     <div class="msg" id="msg" role="status"></div>
   </div></section>
   <section class="vista"><div id="hoja"></div></section>
@@ -137,7 +136,6 @@ function init(){
     r.readAsDataURL(f);
   };
   $("reset").onclick = function(){s.selectedIndex=0;cargar(INST[0].k);if(INST[0].q===undefined){["consulta","razon"].forEach(function(id){$(id).value=""});render()}$("msg").textContent="Restaurado."};
-  $("volver").onclick = function(){window.location.href="index2.html"};
   $("pdf").onclick = descargar;
   s.selectedIndex = 0; cargar(INST[0].k);
 }
