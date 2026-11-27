@@ -89,8 +89,7 @@ dialog .pie{padding:0 18px 16px}
 <div class="top">SOLICITUD DE INFORMACIÓN · INSTITUTO DE ACCESO A LA INFORMACIÓN PÚBLICA</div>
 <div class="app">
   <section class="panel">
-    <div class="sec"><b id="tab1" title="Doble clic: abrir el ejemplo rellenado" style="cursor:pointer"><span>1. Solicitante</span></b><div>
-      <button id="btnEj" type="button" class="sec2" style="margin:0 0 10px;padding:8px 10px;font-size:13px">Ver ejemplo rellenado (doble clic)</button>
+    <div class="sec"><b id="tab1"><span>1. Solicitante</span></b><div>
       <label for="nombre">Nombre completo</label>
       <input id="nombre" placeholder="Escribe tu nombre completo">
       <div class="dos">
@@ -302,8 +301,7 @@ function init(){
   $("btnInst").onclick = function(){$("dlg").showModal()};
   $("cerrar").onclick = function(){$("dlg").close()};
   function abrirEj(){window.open("index2.html","_blank")}
-  $("btnEj").ondblclick = abrirEj; $("tab1").ondblclick = abrirEj;
-  $("btnEj").onclick = function(){$("msg").textContent="Haz doble clic en el botón para abrir el ejemplo rellenado (index2.html)."};
+  $("tab1").ondblclick = abrirEj;
   s.selectedIndex = 0; cargar(INST[0].k);
 }
 
